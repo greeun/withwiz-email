@@ -11,6 +11,8 @@
  *   The custom option `changeType=created` narrows later rounds to new mail (read-state changes do not refetch MIME).
  * - Use delta query for messages - https://learn.microsoft.com/en-us/graph/delta-query-messages
  *   With `$filter` at most 5,000 items are returned. Page size is set with the `Prefer: odata.maxpagesize={x}` header.
+ *   The only supported `$orderby` is `receivedDateTime desc`; without it the order is not guaranteed, so the initial delta
+ *   asks for it — past the 5,000 cap the newest mail is kept, not an arbitrary subset.
  * - Delta query overview - https://learn.microsoft.com/en-us/graph/delta-query-overview
  *   A response never carries both nextLink and deltaLink. Keep following nextLink even on an empty page.
  *   Sync reset = `410 Gone`, expired token = 40X + `syncStateNotFound` -> restart from scratch (full sync).
@@ -66,7 +68,8 @@ function initialDeltaUrl(since: Date): string {
   return (
     `${GRAPH_BASE}${DELTA_PATH}?changeType=created` +
     `&$select=id,internetMessageId,receivedDateTime` +
-    `&$filter=${encodeURIComponent(`receivedDateTime ge ${iso}`)}`
+    `&$filter=${encodeURIComponent(`receivedDateTime ge ${iso}`)}` +
+    `&$orderby=${encodeURIComponent("receivedDateTime desc")}`
   );
 }
 
