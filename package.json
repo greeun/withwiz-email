@@ -1,6 +1,6 @@
 {
   "name": "@withwiz/email",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Provider-agnostic transactional email transports (Brevo, Mailjet, Resend, SMTP, console) with env-based selection, plus a read-only IMAP/POP3/Microsoft Graph inbox reader",
   "type": "module",
   "main": "./dist/index.cjs",
