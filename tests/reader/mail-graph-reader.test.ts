@@ -79,6 +79,7 @@ describe("graphReader", () => {
     const first = new URL(calls[0].url);
     expect(first.pathname).toBe("/v1.0/me/mailFolders/inbox/messages/delta");
     expect(first.searchParams.get("$filter")).toBe("receivedDateTime ge 2026-11-17T00:00:00Z");
+    expect(first.searchParams.get("$orderby")).toBe("receivedDateTime desc");
     expect(first.searchParams.get("$select")).toBe("id,internetMessageId,receivedDateTime");
     expect(first.searchParams.get("changeType")).toBe("created");
     expect(new Headers(calls[0].init.headers).get("prefer")).toMatch(/odata\.maxpagesize=\d+/);
